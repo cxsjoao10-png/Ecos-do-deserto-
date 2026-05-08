@@ -1,0 +1,327 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>O Eco do Deserto - João Paulo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper-color: #f4f1ea;
+            --ink-color: #1a1a1a;
+            --accent-color: #8b0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: var(--ink-color);
+            font-family: 'Crimson Text', serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .book-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+
+        .page {
+            background-color: var(--paper-color);
+            width: 100vw;
+            height: 100vh;
+            max-width: 100%;
+            max-height: 100%;
+            padding: 40px 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            overflow-y: auto;
+            animation: pageTurn 0.5s ease-out forwards;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 3%),
+                url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+
+        @media (min-width: 1024px) {
+            .page {
+                padding: 60px 15%;
+            }
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageTurn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cover {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1509316785289-025f54846b43?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; line-height: 1.1; }
+        .meta-text { font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 3px; }
+
+        .dropcap {
+            float: left;
+            font-size: 80px;
+            line-height: 60px;
+            padding-top: 10px;
+            padding-right: 12px;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 24px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            pointer-events: auto;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border-radius: 4px;
+        }
+
+        .nav-btn:active { transform: scale(0.95); background: var(--accent-color); }
+
+        .chapter-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .cinematic-box {
+            font-style: italic;
+            color: #555;
+            margin: 30px 0;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            background: rgba(139, 0, 0, 0.03);
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-indicator" id="pageIndicator">1 / 5</div>
+
+    <div class="book-wrapper">
+        <!-- CAPA EDITADA -->
+        <div class="page cover active" id="page-0">
+            <div class="p-6">
+                <h1 class="text-6xl md:text-8xl mb-8">O ECO DO DESERTO</h1>
+                <div class="w-20 h-1 bg-white mx-auto mb-8"></div>
+                <p class="meta-text text-xl md:text-2xl">João Paulo</p>
+                <p class="mt-32 opacity-40 italic text-sm">Toque nas setas para folhear</p>
+            </div>
+        </div>
+
+        <!-- PÁGINA 1 -->
+        <div class="page" id="page-1">
+            <div class="chapter-header">
+                <p class="meta-text text-xs text-gray-500 mb-2">Capítulo Um</p>
+                <h2 class="text-4xl md:text-5xl font-serif italic font-bold">O Urso e o Sangue</h2>
+            </div>
+            
+            <div class="cinematic-box">
+                CENA: Uma mansão em Rockford Hills. A chuva bate contra o vidro temperado. Michael De Santa encara o uísque enquanto o gelo derrete lentamente.
+            </div>
+
+            <p><span class="dropcap">A</span> paz é uma mentira que Michael De Santa contava a si mesmo todas as manhãs. Ele tinha o sol, tinha o dinheiro e tinha o silêncio que tanto desejou em 2013. Mas o silêncio de Los Santos é como uma corda esticada: cedo ou tarde, ela arrebenta.</p>
+            
+            <p>Franklin Clinton entrou na sala sem bater. O garoto que ele mentorou agora era um homem de ternos caros e olhar cansado. Ele não trazia boas notícias. Em suas mãos, um saco plástico de evidências continha o que restava do Sr. Framboesa, o icônico urso de pelúcia de Trevor Philips.</p>
+            
+            <p>— Ele sumiu, Michael. O Ron encontrou a pista de pouso em chamas. Nenhum corpo, apenas cinzas e esse aviso na sua porta — disse Franklin, sua voz ecoando com uma urgência que Michael tentava ignorar.</p>
+            
+            <p>Michael pegou o saco. O sangue no tecido era escuro, quase preto sob a luz amarela da sala. "Não é dele", Michael pensou, sentindo um calafrio que não vinha do ar-condicionado. Alguém estava caçando o monstro, e isso significava que os outros dois seriam os próximos.</p>
+        </div>
+
+        <!-- PÁGINA 2 -->
+        <div class="page" id="page-2">
+            <div class="chapter-header">
+                <p class="meta-text text-xs text-gray-500 mb-2">Capítulo Dois</p>
+                <h2 class="text-4xl md:text-5xl font-serif italic font-bold">As Falhas do Passado</h2>
+            </div>
+
+            <div class="cinematic-box">
+                CENA: Sandy Shores. O calor distorce o horizonte. O trio costumava dominar este lugar; agora, eles parecem estrangeiros em terra hostil.
+            </div>
+
+            <p>O reencontro dos dois em Blaine County foi marcado pelo cheiro de querosene e poeira. Eles vasculharam os restos da caravana de Trevor. Entre as garrafas quebradas e o caos habitual, encontraram um diário de comunicações. Trevor não estava ficando louco; ele estava investigando.</p>
+            
+            <p>— Olhe isso — Franklin apontou para um monitor derretido. — Ele estava rastreando transações de 2004. Ludendorff. Michael, você disse que tudo aquilo estava enterrado.</p>
+            
+            <p>Michael sentiu o peso de suas falhas. Ele mentiu para sobreviver, e Trevor, em sua lealdade distorcida, estava tentando limpar os rastros que Michael deixou para trás por pura preguiça. Franklin, por sua vez, descobriu que seus próprios contatos no governo haviam vendido a localização de Trevor para uma organização paramilitar desconhecida.</p>
+            
+            <p>Eles não eram apenas parceiros em um crime; eram cúmplices em uma série de erros que agora cobravam juros. O desaparecimento de Trevor era o reflexo de cada mentira contada durante a "aposentadoria".</p>
+        </div>
+
+        <!-- PÁGINA 3 -->
+        <div class="page" id="page-3">
+            <div class="chapter-header">
+                <p class="meta-text text-xs text-gray-500 mb-2">Capítulo Três</p>
+                <h2 class="text-4xl md:text-5xl font-serif italic font-bold">Sob o Monte Chiliad</h2>
+            </div>
+
+            <div class="cinematic-box">
+                CENA: Um bunker subterrâneo. Luzes vermelhas de emergência piscam. O som de gotejamento é a única música.
+            </div>
+
+            <p>Quando finalmente localizaram o sinal, ele levava às entranhas do Monte Chiliad. Não era um sequestro comum. Trevor estava sentado em uma cadeira elétrica desligada, cercado por fotos de Michael e Franklin. Seus olhos estavam injetados, a paranoia vencendo o que restava de sua sanidade.</p>
+            
+            <p>— Vocês vieram terminar o serviço? — a voz de Trevor era um sussurro rouco. — O fantasma de Ludendorff me contou... Ele disse que vocês me venderam de novo.</p>
+            
+            <p>O "vilão" surgiu das sombras. Não era um exército, mas um homem magro, um burocrata de uma agência que eles pensavam ter destruído. Ele não queria dinheiro; queria a destruição do mito do "Trio Inabalável".</p>
+            
+            <p>O reencontro foi violento, mas não com o inimigo. Franklin teve que segurar Michael enquanto Trevor disparava contra as paredes, gritando sobre traição. No final, o vilão foi apenas o catalisador para que eles vissem as rachaduras no espelho.</p>
+        </div>
+
+        <!-- PÁGINA 4 -->
+        <div class="page" id="page-4">
+            <div class="chapter-header">
+                <p class="meta-text text-xs text-gray-500 mb-2">Epílogo</p>
+                <h2 class="text-4xl md:text-5xl font-serif italic font-bold">O Último Eco</h2>
+            </div>
+            
+            <p>Eles saíram do bunker quando o sol começava a nascer sobre o mar de Alamo. Três homens, três sombras longas sobre a areia. Eles não se despediram. Não houve promessas de novos golpes.</p>
+            
+            <p>Trevor subiu em sua moto velha e acelerou em direção ao norte, desaparecendo na névoa de poeira. Franklin olhou para Michael, um olhar que dizia tudo o que precisava ser dito: o tempo deles havia passado.</p>
+            
+            <p>Michael ficou parado, observando o deserto. Ele percebeu que o eco do deserto não era o som do vento, mas o grito de todas as falhas que eles tentaram esquecer. E enquanto dirigia de volta para as luzes de Los Santos, ele sabia que o trio de San Andreas tinha finalmente morrido naquela noite.</p>
+            
+            <div class="text-center mt-20 pb-20">
+                <p class="meta-text text-3xl font-bold mb-4">FIM</p>
+                <p class="text-gray-600">Escrito por João Paulo</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn">Anterior</button>
+        <button id="nextBtn" class="nav-btn">Próxima</button>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 5;
+        const pages = document.querySelectorAll('.page');
+        const indicator = document.getElementById('pageIndicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updatePages() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+                if(index === currentPage) page.scrollTop = 0;
+            });
+
+            indicator.innerText = `${currentPage + 1} / ${totalPages}`;
+            prevBtn.style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+            nextBtn.style.visibility = currentPage === totalPages - 1 ? 'hidden' : 'visible';
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updatePages();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePages();
+            }
+        });
+
+        let touchstartX = 0;
+        let touchendX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        });
+
+        function handleGesture() {
+            if (touchendX < touchstartX - 50) nextBtn.click();
+            if (touchendX > touchstartX + 50) prevBtn.click();
+        }
+
+        updatePages();
+    </script>
+</body>
+</html>
+
+```
